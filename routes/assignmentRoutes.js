@@ -1,33 +1,23 @@
 
-// Import Express
 const express = require('express');
-
-// Create an Express router
 const router = express.Router();
 
-// Import assignment controller functions
 const assignmentController = require('../controllers/assignmentController');
+const requireAuth = require('../middleware/authMiddleware');
 
-// Display all assignments
+// Public route: Display all assignments
 router.get('/', assignmentController.getAllAssignments);
 
-// Display the new assignment form
-router.get('/new', assignmentController.showCreateForm);
+// Protected routes: Create assignments
+router.get('/new', requireAuth, assignmentController.showCreateForm);
+router.post('/', requireAuth, assignmentController.createAssignment);
 
-// Save a new assignment
-router.post('/', assignmentController.createAssignment);
+// Protected routes: Update assignments
+router.get('/:id/edit', requireAuth, assignmentController.showEditForm);
+router.put('/:id', requireAuth, assignmentController.updateAssignment);
 
-// Display the edit form
-router.get('/:id/edit', assignmentController.showEditForm);
+// Protected routes: Delete assignments
+router.get('/:id/delete', requireAuth, assignmentController.showDeleteConfirmation);
+router.delete('/:id', requireAuth, assignmentController.deleteAssignment);
 
-// Update an existing assignment
-router.put('/:id', assignmentController.updateAssignment);
-
-// Display the delete confirmation page
-router.get('/:id/delete', assignmentController.showDeleteConfirmation);
-
-// Delete an assignment
-router.delete('/:id', assignmentController.deleteAssignment);
-
-// Export the router
 module.exports = router;
