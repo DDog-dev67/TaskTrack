@@ -1,0 +1,65 @@
+
+<%- include('../partials/header', { title: title }) %>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4 p-md-5 text-center">
+
+                    <i class="fa-solid fa-book-open fa-3x mb-3 text-primary"></i>
+
+                    <h2 class="fw-bold mb-2">
+                        Welcome to TaskTrack
+                    </h2>
+
+                    <p class="text-muted mb-4">
+                        Sign in to manage your assignments and stay organized.
+                    </p>
+
+                    <!-- Google Login -->
+                    <a href="/auth/google"
+                       class="btn btn-outline-dark w-100 mb-3 py-2">
+
+                        <i class="fa-brands fa-google me-2"></i>
+                        Continue with Google
+
+                    </a>
+
+                    <!-- GitHub Login -->
+                    <a href="/auth/github"
+                       class="btn btn-dark w-100 py-2">
+
+                        <i class="fa-brands fa-github me-2"></i>
+                        Continue with GitHub
+
+                    </a>
+
+                    <hr class="my-4">
+
+                    <p class="small text-muted mb-0">
+                        By signing in, you can create, update, and delete assignments.
+                    </p>
+
+                    <a href="/assignments"
+                       class="btn btn-link mt-3 text-decoration-none">
+
+                        Continue as a visitor
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>
