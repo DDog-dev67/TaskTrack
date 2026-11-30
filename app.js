@@ -7,7 +7,7 @@ const express = require('express');
 const path = require('path');
 const methodOverride = require('method-override');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const {MongoStore} = require('connect-mongo');
 
 // Import routes and database connection
 const assignmentRoutes = require('./routes/assignmentRoutes');
