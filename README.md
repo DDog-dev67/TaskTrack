@@ -28,3 +28,6 @@ MongoDB, Mongoose and EJS.
 3. Create a .env file.
 4. Add your MongoDB connection string.
 5. Run npm start.
+
+## External Resources
+AI was used to refine this assignment to be more visually appealing as well as more user friendly.
