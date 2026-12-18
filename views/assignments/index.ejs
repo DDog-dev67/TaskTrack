@@ -14,10 +14,12 @@
             </p>
         </div>
 
-        <a href="/assignments/new" class="btn btn-primary">
-            <i class="fa-solid fa-plus me-2"></i>
-            Add Assignment
-        </a>
+        <% if (currentUser) { %>
+            <a href="/assignments/new" class="btn btn-primary">
+                <i class="fa-solid fa-plus me-2"></i>
+                Add Assignment
+            </a>
+        <% } %>
 
     </div>
 
@@ -36,9 +38,15 @@
                     Start organizing your coursework by adding your first assignment.
                 </p>
 
-                <a href="/assignments/new" class="btn btn-primary">
-                    Create Your First Assignment
-                </a>
+                <% if (currentUser) { %>
+                    <a href="/assignments/new" class="btn btn-primary">
+                        Create Your First Assignment
+                    </a>
+                <% } else { %>
+                    <a href="/auth/login" class="btn btn-primary">
+                        Sign in to Create an Assignment
+                    </a>
+                <% } %>
 
             </div>
 
@@ -54,7 +62,10 @@
                             <th>Course</th>
                             <th>Due Date</th>
                             <th>Status</th>
-                            <th>Actions</th>
+
+                            <% if (currentUser) { %>
+                                <th>Actions</th>
+                            <% } %>
                         </tr>
                     </thead>
 
@@ -102,31 +113,33 @@
 
                                 </td>
 
-                                <td>
+                                <% if (currentUser) { %>
+                                    <td>
 
-                                    <div class="d-flex gap-2">
+                                        <div class="d-flex gap-2">
 
-                                        <a
-                                            href="/assignments/<%= assignment._id %>/edit"
-                                            class="btn btn-sm btn-outline-primary"
-                                            title="Edit assignment">
+                                            <a
+                                                href="/assignments/<%= assignment._id %>/edit"
+                                                class="btn btn-sm btn-outline-primary"
+                                                title="Edit assignment">
 
-                                            <i class="fa-solid fa-pen"></i>
+                                                <i class="fa-solid fa-pen"></i>
 
-                                        </a>
+                                            </a>
 
-                                        <a
-                                            href="/assignments/<%= assignment._id %>/delete"
-                                            class="btn btn-sm btn-outline-danger"
-                                            title="Delete assignment">
+                                            <a
+                                                href="/assignments/<%= assignment._id %>/delete"
+                                                class="btn btn-sm btn-outline-danger"
+                                                title="Delete assignment">
 
-                                            <i class="fa-solid fa-trash"></i>
+                                                <i class="fa-solid fa-trash"></i>
 
-                                        </a>
+                                            </a>
 
-                                    </div>
+                                        </div>
 
-                                </td>
+                                    </td>
+                                <% } %>
 
                             </tr>
 
